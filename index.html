@@ -24,9 +24,14 @@ p{margin:0;opacity:.75;font-size:15px;line-height:1.7}
 </main>
 <script>
 (function(){
+  var A='https://claude.ai/artifact/LDshtuKnNNaK3ExSYp3vmD';
+  var I='intent://claude.ai/artifact/LDshtuKnNNaK3ExSYp3vmD#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(A)+';end';
+  var android=/Android/i.test(navigator.userAgent);
+  var go=document.getElementById('go');
+  if(android) go.href=I;
   var app = location.search.indexOf('app=1') > -1 ||
             (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-  if (app) location.replace(document.getElementById('go').href);
+  if (app) location.href = go.href;
 })();
 </script>
 </body>
